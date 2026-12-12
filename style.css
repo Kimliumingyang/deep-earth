@@ -48,3 +48,20 @@ main{margin:16px auto 70px;width:90%}
 section,.two{grid-template-columns:1fr;margin-bottom:62px;gap:28px}
 .row,aside{font-size:14px}
 }
+.market{position:relative;display:flex;align-items:center;gap:6px;font:500 14px Arial,sans-serif;white-space:nowrap;padding:10px 0}
+.market select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.market:focus-within{outline:2px solid;outline-offset:3px}
+header nav{margin:auto}
+.search{margin-left:12px;padding:8px}
+:lang(zh),:lang(ja){letter-spacing:normal}
+h1,h2{overflow-wrap:anywhere}
+@media(max-width:900px){
+header{gap:10px;padding:0 4%;height:64px}
+header nav{display:none}
+header nav.open{display:flex;position:absolute;top:64px;left:0;background:white;width:100%;flex-direction:column;padding:28px}
+#menu{display:block}
+.market{margin-left:auto;font-size:13px;gap:4px}
+.search{margin:0}
+.logo{font-size:18px;white-space:nowrap}
+}
+@media(max-width:370px){.market svg{display:none}header{gap:6px}.logo{font-size:16px}}

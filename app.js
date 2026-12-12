@@ -2,7 +2,7 @@ document.querySelector('#menu').onclick=()=>document.querySelector('nav').classL
 document.querySelectorAll('.gallery button').forEach(button=>{
  button.onclick=()=>document.querySelector('.gallery>img').src=button.firstChild.src
 })
-const input=document.querySelector('input')
+const input=document.querySelector('input[type=search]')
 if(input){
  input.oninput=()=>{
   document.querySelectorAll('.card').forEach(card=>card.hidden=!card.textContent.toLowerCase().includes(input.value.trim().toLowerCase()))
@@ -11,3 +11,4 @@ if(input){
  if(location.hash==='#search') input.focus()
 }
 document.querySelector('.search').href+='#search'
+updateMarket()
