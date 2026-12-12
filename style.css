@@ -49,8 +49,6 @@ section,.two{grid-template-columns:1fr;margin-bottom:62px;gap:28px}
 .row,aside{font-size:14px}
 }
 .market{position:relative;display:flex;align-items:center;gap:6px;font:500 14px Arial,sans-serif;white-space:nowrap;padding:10px 0}
-.market select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
-.market:focus-within{outline:2px solid;outline-offset:3px}
 header nav{margin:auto}
 .search{margin-left:12px;padding:8px}
 :lang(zh),:lang(ja){letter-spacing:normal}
@@ -65,3 +63,20 @@ header nav.open{display:flex;position:absolute;top:64px;left:0;background:white;
 .logo{font-size:18px;white-space:nowrap}
 }
 @media(max-width:370px){.market svg{display:none}header{gap:6px}.logo{font-size:16px}}
+.market{padding:0}
+.market button{display:flex;align-items:center;gap:9px;color:#151515;font:500 14px Arial,sans-serif;transition:background .18s,transform .18s;min-height:42px}
+.market img{width:23px;height:auto;border-radius:2px;box-shadow:0 0 0 1px #0001}
+.market .trigger{border-radius:24px;padding:0 14px;background:#f5f5f3}
+.trigger:after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.trigger[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
+.market button:hover,.market button:focus-visible,.market [aria-pressed=true],.market .trigger[aria-expanded=true]{background:#ebebe8}
+.market button:active{transform:scale(.98)}
+#regions{position:absolute;right:0;top:calc(100% + 8px);background:white;width:255px;padding:6px;border:1px solid #0001;box-shadow:0 10px 32px #0002;border-radius:16px;animation:reveal .18s ease-out;max-height:calc(100dvh - 86px);overflow:auto}
+#regions button{padding:0 12px;border-radius:10px;width:100%;min-height:46px}
+#regions span{margin-left:auto;color:#626262;font-size:12px}
+#regions button:after{content:'✓';visibility:hidden}
+#regions [aria-pressed=true]:after{visibility:visible}
+@keyframes reveal{from{opacity:0;transform:translateY(-5px)}}
+@media(max-width:900px){#regions{right:-56px}.market .trigger{font-size:12px;padding:0 10px;gap:6px}}
+@media(max-width:370px){.market .trigger{padding:0 7px;gap:5px}.market img{width:19px}.search{padding:4px}}
+@media(prefers-reduced-motion:reduce){#regions{animation:none}.market button,.trigger:after{transition:none}}

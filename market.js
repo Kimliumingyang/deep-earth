@@ -344,12 +344,50 @@ const retail = {
  Oasis:[38,39,24,168,3680,559],
  Shelter:[119,129,79,527,12280,1779]
 }
-const picker=document.createElement('label')
+const picker=document.createElement('div')
 picker.className='market'
-picker.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span></span>⌄<select></select>'
+picker.innerHTML='<button type="button" class="trigger" aria-expanded="false" aria-controls="regions"><img alt=""><span></span></button><div id="regions" hidden></div><select hidden></select>'
 document.querySelector('.search').before(picker)
+const trigger=picker.querySelector('.trigger')
+const panel=picker.querySelector('#regions')
 const select=picker.querySelector('select')
-markets.forEach(([code,name,currency])=>select.add(new Option(name+' · '+currency,code)))
+const flagURL=code=>new URL('flags/'+code.toLowerCase()+'.png',scriptURL).href
+const scriptURL=document.currentScript.src
+markets.forEach(([code,name,currency],i)=>{
+ select.add(new Option(name+' · '+currency,code))
+ const row=document.createElement('button')
+ row.type='button'
+ row.lang=markets[i][3]
+ row.innerHTML='<img alt="" src="'+flagURL(code)+'">'+name+'<span>'+currency+'</span>'
+ row.onclick=()=>{
+  select.selectedIndex=i
+  select.dispatchEvent(new Event('change'))
+  closeMarkets(true)
+ }
+ panel.append(row)
+})
+function closeMarkets(restore=false){
+ panel.hidden=true
+ trigger.setAttribute('aria-expanded','false')
+ if(restore)trigger.focus({preventScroll:true})
+}
+trigger.onclick=()=>{
+ if(!panel.hidden)return closeMarkets()
+ document.querySelector('nav').classList.remove('open')
+ panel.hidden=false
+ trigger.setAttribute('aria-expanded','true')
+ panel.children[select.selectedIndex].focus({preventScroll:true})
+}
+document.addEventListener('pointerdown',e=>{if(!picker.contains(e.target))closeMarkets()})
+document.addEventListener('focusin',e=>{if(!picker.contains(e.target))closeMarkets()})
+picker.onkeydown=e=>{
+ if(e.key==='Escape')return closeMarkets(true)
+ if(!['ArrowUp','ArrowDown'].includes(e.key))return
+ e.preventDefault()
+ if(panel.hidden)return trigger.click()
+ const i=Array.from(panel.children).indexOf(document.activeElement)
+ panel.children[(i+markets.length+(e.key==='ArrowDown'?1:-1))%markets.length].focus()
+}
 try {select.value=localStorage.getItem('deep-earth.market')||'AU'} catch {}
 if(select.selectedIndex<0) select.selectedIndex=0
 const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT)
@@ -373,7 +411,9 @@ function updateMarket(){
  document.documentElement.lang=locale
  document.title=translate(originalTitle)+' — DEEP EARTH'
  picker.querySelector('span').textContent=country+' · '+currency
- select.setAttribute('aria-label',translate('Market'))
+ trigger.querySelector('img').src=flagURL(country)
+ trigger.setAttribute('aria-label',translate('Market')+', '+markets[index][1]+', '+currency)
+ Array.from(panel.children).forEach((row,i)=>row.setAttribute('aria-pressed',String(i===index)))
  const format=new Intl.NumberFormat(locale,{style:'currency',currency,maximumFractionDigits:0,minimumFractionDigits:0,currencyDisplay:'narrowSymbol'})
  for(const {node,key,product} of lines){
   if(product) node.data=currency+' '+format.format(retail[product][index])
