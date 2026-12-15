@@ -390,6 +390,28 @@ picker.onkeydown=e=>{
 }
 try {select.value=localStorage.getItem('deep-earth.market')||'AU'} catch {}
 if(select.selectedIndex<0) select.selectedIndex=0
+const homeVersion=document.documentElement.dataset.home
+const rootURL=new URL('./',scriptURL)
+if(homeVersion==='jp'){
+ select.value='JP'
+ try {localStorage.setItem('deep-earth.market','JP')} catch {}
+}
+function routeMarket(){
+ if(!homeVersion){
+  if(select.value==='JP' && location.pathname.replace(/index.html$/,'')===new URL('shop/cosmoseat/',rootURL).pathname){
+   location.replace(new URL('jp/',rootURL))
+   return true
+  }
+  return false
+ }
+ const japan=select.value==='JP'
+ if(japan===(homeVersion==='jp'))return false
+ const target=new URL(japan?'jp/':'./',rootURL)
+ target.search=location.search
+ target.hash=location.hash
+ location.replace(target)
+ return true
+}
 const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT)
 const lines=[]
 while(walker.nextNode()){
@@ -405,6 +427,20 @@ while(walker.nextNode()){
 }
 const originalTitle=document.title.split(' — DEEP EARTH')[0]
 function updateMarket(){
+ if(routeMarket())return
+ const home=new URL(select.value==='JP'?'jp/':'./',rootURL)
+ document.querySelectorAll('a').forEach(link=>{
+  if(link.classList.contains('card') && link.querySelector('div')?.textContent.startsWith('Shelter')){
+   link.href=new URL(select.value==='JP'?'jp/':'shop/cosmoseat/index.html',rootURL)
+   const photos=link.querySelectorAll('img')
+   photos.forEach((photo,i)=>{
+    photo.dataset.original ||= photo.src
+    photo.src=select.value==='JP'?new URL('jp/shelter/'+(i?'2':'14')+'.webp',rootURL):photo.dataset.original
+    photo.style.objectFit=select.value==='JP'?'contain':''
+   })
+  }
+  if(link.href===new URL('index.html',rootURL).href || link.href===rootURL.href || link.href===new URL('jp/',rootURL).href)link.href=home.href
+ })
  const index=select.selectedIndex
  const [country,,currency,locale]=markets[index]
  const translate=key=>translations[key]?.[index-3]??key
