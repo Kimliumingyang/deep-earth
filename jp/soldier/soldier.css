@@ -1,0 +1,8 @@
+.colors{display:flex;gap:6px;margin:0 0 23px}
+.colors button{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;padding:12px 2px;color:inherit;font:12px/1.5 Arial,sans-serif;border:1px solid #ccd3d3}
+.colors button:before{content:"";width:13px;height:13px;background:#e6e3da;border-radius:50%;box-shadow:0 0 0 1px #0001}
+.colors button+button:before{background:#181818}
+.colors [aria-pressed=true],.colors button:hover{border-color:#54686e;background:#edf1f0}
+#look{object-fit:contain}
+@media(max-width:1150px){.colors{flex-wrap:wrap}.colors button{min-width:155px}.lead{grid-template-columns:51% 1fr;gap:4%}}
+@media(max-width:760px){.lead>div:first-child{max-width:440px;margin:auto}.info{padding-top:20px}.colors button{min-width:135px;font-size:11px}}

@@ -396,7 +396,18 @@ if(homeVersion==='jp'){
  select.value='JP'
  try {localStorage.setItem('deep-earth.market','JP')} catch {}
 }
+const pantsPath='shop/3-protection-parachute-pants/'
+const pantsPage=new URL(pantsPath,rootURL)
+const japanPants=new URL('jp/soldier/',rootURL)
 function routeMarket(){
+ if(document.documentElement.dataset.product==='soldier' && select.value!=='JP'){
+  location.replace(pantsPage)
+  return true
+ }
+ if(select.value==='JP' && location.pathname.replace(/index.html$/,'')===pantsPage.pathname){
+  location.replace(japanPants)
+  return true
+ }
  if(!homeVersion){
   if(select.value==='JP' && location.pathname.replace(/index.html$/,'')===new URL('shop/cosmoseat/',rootURL).pathname){
    location.replace(new URL('jp/',rootURL))
@@ -430,12 +441,17 @@ function updateMarket(){
  if(routeMarket())return
  const home=new URL(select.value==='JP'?'jp/':'./',rootURL)
  document.querySelectorAll('a').forEach(link=>{
-  if(link.classList.contains('card') && link.querySelector('div')?.textContent.startsWith('Shelter')){
+  const name=link.querySelector('div')?.textContent || ''
+  const pants=name.startsWith('Soldier')
+  if(link.classList.contains('card') && (pants || name.startsWith('Shelter'))){
+   const gallery=pants?['soldier/19','soldier/20']:['shelter/14','shelter/2']
+   if(pants)link.href=select.value==='JP'?japanPants:pantsPage
+   else
    link.href=new URL(select.value==='JP'?'jp/':'shop/cosmoseat/index.html',rootURL)
    const photos=link.querySelectorAll('img')
    photos.forEach((photo,i)=>{
     photo.dataset.original ||= photo.src
-    photo.src=select.value==='JP'?new URL('jp/shelter/'+(i?'2':'14')+'.webp',rootURL):photo.dataset.original
+    photo.src=select.value==='JP'?new URL('jp/'+gallery[i]+'.webp',rootURL):photo.dataset.original
     photo.style.objectFit=select.value==='JP'?'contain':''
    })
   }
