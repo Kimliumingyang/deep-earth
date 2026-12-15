@@ -1,0 +1,10 @@
+body,header{background:#fbf9f5;color:#32372b}
+main h1,main h2,.edition,#measure{color:#606743}
+main h1{font-style:italic}
+.colors button:before{background:#efede9}
+.colors button+button:before{background:#59604b}
+.colors button:hover,.colors [aria-pressed=true],.choices button:hover{background:#eeefe6;border-color:#777d5a}
+.choices [aria-pressed=true],.choices [aria-pressed=true]:hover,.inquire{background:#656d4b;border-color:#656d4b}
+.inquire:hover{background:#454c33}
+.care{align-items:center}
+.care>div{padding:6%}
