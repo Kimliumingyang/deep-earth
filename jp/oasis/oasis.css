@@ -1,0 +1,20 @@
+main h1{font-size:clamp(46px,6vw,86px)}
+main h3{margin:36px 0 14px;font-size:16px}
+.colors button{min-width:0;font-size:12px;white-space:nowrap}
+.colors button:first-child:before{background:#171717}
+.colors button:nth-child(2):before{background:#948d78}
+.colors button:last-child:before{background:#fff}
+.colors [aria-pressed=true],.choices button:hover{background:#e7ede8}
+.choices [aria-pressed=true],.inquire{background:#515d61}
+.views{display:flex;justify-content:center;gap:24px;margin-top:10px}
+.views button{font:13px Arial,sans-serif;color:#515d61;padding:12px 2px;border-bottom:2px solid transparent}
+.views [aria-pressed=true]{border-color:currentColor}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+main small{display:block;margin:12px 0}
+@media(max-width:375px){.colors button{font-size:11px;gap:3px}}
+
+@media(max-width:410px),(min-width:761px) and (max-width:1100px){
+.colors button{gap:3px;font-size:11px;padding:12px 0}
+.colors button:nth-child(2){flex:1.38}
+.colors button:before{width:10px;height:10px}
+}
