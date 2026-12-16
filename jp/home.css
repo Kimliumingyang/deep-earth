@@ -1,0 +1,111 @@
+:root{--ink:#283933;--paper:#faf9f5;--serif:Georgia,"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif;scroll-padding-top:80px}
+body,header{background:var(--paper);color:var(--ink)}
+header{padding:0 5%}
+header nav{gap:2.6vw;font-size:14px}
+main{margin:0;width:100%;max-width:none}
+main img{border-radius:0}
+.cover{position:relative;display:grid;grid-template-columns:41% 59%;background:#eeefe8}
+.copy{padding:0 2vw 3vw 6vw;align-self:center}
+.eyebrow,.time,.controls{font:12px Arial,sans-serif;letter-spacing:.16em;color:#576960}
+.eyebrow:before{content:'';display:inline-block;width:36px;height:1px;background:currentColor;vertical-align:middle;margin-right:16px}
+.copy h1{font:normal clamp(42px,4.85vw,104px)/1.52 var(--serif);letter-spacing:.06em;margin:2.2vw 0 1.4vw}
+main p{font:normal clamp(13px,1.05vw,18px)/2.1 var(--serif);color:#45534c;letter-spacing:.055em}
+.cta-jp{display:inline-flex;align-items:center;gap:38px;background:#344c42;color:white;padding:14px 23px;margin-top:1.5vw;font-size:14px;transition:background .2s}
+.cta-jp:hover{background:#1d342b}
+.cta-jp span{font:21px Arial}
+.slides,.photo,.product,.sea{position:relative;overflow:hidden}
+.slides{height:clamp(560px,49vw,940px)}
+.slide,.slide img,.photo img,.sea img{position:absolute;inset:0;width:100%;height:100%}
+.slide img{object-position:center top;transform-origin:top center;transform:scale(1.03)}
+.s1 img{transform:scale(1.18) translateY(-6%)}
+.s2 img{transform:scale(1.21);transform-origin:top right}
+.slide span{position:absolute;bottom:5%;right:5%;background:var(--paper);font:italic 19px var(--serif);padding:10px 17px}
+.controls{position:absolute;display:flex;align-items:center;gap:14px;bottom:4%;left:6vw}
+.controls i{width:55px;height:1px;background:#98a59b}
+.controls button{color:inherit;width:42px;height:42px;border-radius:50%;border:1px solid #bac3b9}
+.controls button:hover{background:white}
+.wrap{margin:7vw auto;width:88%;max-width:1600px}
+.heading,.line,.filters{display:flex;align-items:center;gap:20px}
+.heading{margin-bottom:2.7vw;align-items:baseline}
+.heading h2{font:normal clamp(42px,5vw,88px)/1 var(--serif);letter-spacing:-.045em;margin:0}
+.heading span,.message a{font:14px var(--serif);letter-spacing:.1em}
+.moments,.catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw}
+.photo{aspect-ratio:4/5;background:#eee}
+.photo img,.product img{transition:scale .5s}
+.moments a:hover img,.catalog a:hover img{scale:1.035}
+.moments a:first-child img{width:145%;left:-45%;object-position:top}
+.moments a:nth-child(2) img{height:110%;top:-10%;object-position:60% center}
+.moments a:last-child img{width:113%;left:-13%;object-position:64% center}
+.time{margin:22px 0 9px}
+.moments strong{font:normal clamp(19px,1.7vw,30px) var(--serif);margin-right:14px}
+#items{border-top:1px solid #cbd0c9;padding-top:5vw}
+.filters{flex-wrap:wrap;margin-bottom:30px}
+.filters button{padding:10px 0;color:#616b65;font:14px Arial,sans-serif;border-bottom:1px solid transparent}
+.filters [aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
+.catalog{grid-template-columns:repeat(4,1fr);row-gap:40px}
+.product{background:#efefeb}
+.line{justify-content:space-between;margin:16px 0 6px;gap:4px;font-size:14px}
+.line b{font:normal 24px var(--serif)}
+.catalog small{font-size:13px;color:#606d65}
+#story{display:grid;grid-template-columns:1fr 1fr;background:#eeeFE8}
+.sea{min-height:450px;aspect-ratio:1.1;width:100%}
+.sea img{width:158%;left:-58%;object-position:center 36%}
+.message{align-self:center;padding:6vw}
+.message h2{font:normal 3vw/1.5 var(--serif);margin:30px 0}
+.message a{display:inline-block;padding:12px 0;border-bottom:1px solid}
+footer{background:#263b33;font-size:13px}
+footer h2{font:normal 600 4vw Arial;letter-spacing:-.05em}
+footer em{font:italic 400 3.5vw var(--serif)}
+@media(max-width:1000px){
+.copy{padding-left:4vw}
+.copy h1{font-size:5vw}
+.copy p{font-size:12px}
+.controls{left:4vw}
+.slides{height:495px}
+.line b{font-size:20px}
+}
+@media(max-width:760px){
+.cover,#story{display:flex;flex-direction:column}
+.slides{order:-1;height:min(89vw,490px)}
+.slide span{font-size:16px;padding:7px 12px}
+.copy{align-self:stretch;padding:32px 6% 38px}
+.copy h1{font-size:clamp(34px,8.6vw,50px);line-height:1.45;margin:18px 0}
+.copy p{font-size:clamp(12px,3.25vw,15px);letter-spacing:0}
+.eyebrow,.time{font-size:10px}
+.eyebrow:before{width:20px;margin-right:9px}
+.controls{top:min(89vw,490px);bottom:auto;left:auto;right:5%;margin-top:17px;gap:7px;font-size:10px}
+.controls button{width:40px;height:40px}
+.controls i{width:14px}
+.wrap{margin:64px auto}
+.heading{margin-bottom:22px;gap:14px}
+.heading span{font-size:12px}
+.moments{grid-template-columns:1fr;gap:28px}
+.photo{aspect-ratio:1.16}
+.moments a:first-child img{object-position:center 17%}
+.moments a:last-child img{object-position:center 15%}
+.time{margin-top:14px}
+.catalog{grid-template-columns:1fr 1fr;gap:24px 12px}
+.line{font-size:12px;margin:9px 0 4px;flex-wrap:wrap}
+.line b{font-size:18px}
+.catalog small{font-size:11px}
+#items{padding-top:40px}
+.filters{gap:13px;margin-bottom:18px}
+.filters button{font-size:12px}
+.sea{min-height:0}
+.message{padding:44px 7%}
+.message h2{font-size:7vw}
+footer{padding:40px 6%}
+footer h2,footer em{font-size:26px}
+}
+@media(max-width:390px){.controls i,.controls span{display:none}.controls{font-size:0;gap:3px}.line{flex-direction:column;align-items:start}}
+@media(prefers-reduced-motion:no-preference){.slide:not([hidden]) img{animation:fade-in .4s ease-out}@keyframes fade-in{from{opacity:.5}}}
+.s0 img{width:111%;transform:none}
+@media(min-width:761px){.copy h1{font-size:min(4.48vw,100px);letter-spacing:.035em;white-space:nowrap}}
+.product{aspect-ratio:4/5}
+.product img{position:absolute;top:0;width:148%;height:100%;object-fit:cover;object-position:50% top;margin:0;left:-48%;mix-blend-mode:normal}
+.product.shelter img,.product.summ img{width:158%;left:-58%;object-position:50% center}
+.product.onyx img,.product.soldier img{width:100%;left:0;top:-7%;height:107%;object-position:50% 80%}
+@media(min-width:761px) and (max-width:1000px){.copy h1{font-size:4.7vw}.copy p{letter-spacing:0}}
+@media(min-width:391px) and (max-width:470px){.controls{gap:5px}.eyebrow{letter-spacing:.08em}}
+.product.demure img{width:185%;left:-85%}
+@media(min-width:761px) and (max-width:850px){.s0 img{height:109%}}
