@@ -1,0 +1,5 @@
+.shade{display:flex;gap:9px;align-items:center;font:13px Arial,sans-serif;margin:0 0 23px}
+.shade:before{content:"";width:15px;height:15px;background:#17171a;border-radius:50%}
+.inquire,.choices button[aria-pressed=true]{background:#25292b}
+main h1{color:#25292b}
+@media(max-width:760px){.lead>div:first-child{max-width:440px;margin:auto}#measure{line-height:1.8}}

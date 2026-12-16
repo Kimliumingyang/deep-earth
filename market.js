@@ -397,6 +397,7 @@ if(homeVersion==='jp'){
  try {localStorage.setItem('deep-earth.market','JP')} catch {}
 }
 const jpProducts=[
+ {name:'Onyx',slug:'onyx',global:'shop/onyx-softshell-guide-pants/',jp:'jp/onyx/',photos:['onyx/10','onyx/9']},
  {name:'Soldier',slug:'soldier',global:'shop/3-protection-parachute-pants/',jp:'jp/soldier/',photos:['soldier/19','soldier/20']},
  {name:'Demure',slug:'demure',global:'shop/pureglow-lotion/',jp:'jp/demure/',photos:['demure/01','demure/03']},
  {name:'Shelter',slug:'shelter',global:'shop/cosmoseat/',jp:'jp/',photos:['shelter/14','shelter/2']}
