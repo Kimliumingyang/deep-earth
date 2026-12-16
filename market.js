@@ -397,6 +397,7 @@ if(homeVersion==='jp'){
  try {localStorage.setItem('deep-earth.market','JP')} catch {}
 }
 const jpProducts=[
+ {name:'Aotearoa',slug:'aotearoa',global:'shop/aotearoa-hoodie/',jp:'jp/aotearoa/',photos:['aotearoa/27','aotearoa/18']},
  {name:'Summ',slug:'summ',global:'shop/summ-cap/',jp:'jp/summ/',photos:['summ/10','summ/9']},
  {name:'Onyx',slug:'onyx',global:'shop/onyx-softshell-guide-pants/',jp:'jp/onyx/',photos:['onyx/10','onyx/9']},
  {name:'Soldier',slug:'soldier',global:'shop/3-protection-parachute-pants/',jp:'jp/soldier/',photos:['soldier/19','soldier/20']},
