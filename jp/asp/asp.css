@@ -1,0 +1,18 @@
+main h1{font-size:clamp(46px,5vw,72px);margin:7px 0}
+main p{margin:12px 0 16px;padding-top:12px}
+.yen{margin-top:10px}
+.colors{margin-bottom:16px}
+.colors button{min-width:0}
+.colors button:before{background:#a5a5a7}
+.colors button+button:before{background:#5d593d}
+fieldset{margin:12px 0 0;padding:0;border:0;min-width:0}
+legend,output{font:12px/1.6 Arial,sans-serif}
+.choices{margin:4px 0}
+.choices button{padding:9px}
+output{display:block;min-height:20px}
+.inquire{margin-top:8px}
+.views{display:flex;justify-content:center;gap:22px;margin-top:10px}
+.views button{font:13px Arial,sans-serif;padding:12px 3px;border-bottom:2px solid transparent;color:#485b60}
+.views [aria-pressed=true]{border-color:currentColor}
+#guide img:last-child{grid-column:1/-1;max-width:630px;margin:auto}
+@media(max-width:760px){main small{display:block;margin:10px 0}.info{padding-top:18px}}
