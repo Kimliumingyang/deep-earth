@@ -36,7 +36,7 @@ const translations = {
  ],
  "Summ | Cap": [
   "Summ | 速干帽",
-  "Summ | 速乾キャップ",
+  "Summ | 刺繍ロゴキャップ",
   "Summ | Gorra de secado rápido"
  ],
  "Aotearoa | Hoodie": [
@@ -397,6 +397,7 @@ if(homeVersion==='jp'){
  try {localStorage.setItem('deep-earth.market','JP')} catch {}
 }
 const jpProducts=[
+ {name:'Summ',slug:'summ',global:'shop/summ-cap/',jp:'jp/summ/',photos:['summ/10','summ/9']},
  {name:'Onyx',slug:'onyx',global:'shop/onyx-softshell-guide-pants/',jp:'jp/onyx/',photos:['onyx/10','onyx/9']},
  {name:'Soldier',slug:'soldier',global:'shop/3-protection-parachute-pants/',jp:'jp/soldier/',photos:['soldier/19','soldier/20']},
  {name:'Demure',slug:'demure',global:'shop/pureglow-lotion/',jp:'jp/demure/',photos:['demure/01','demure/03']},

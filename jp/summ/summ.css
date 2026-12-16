@@ -1,0 +1,12 @@
+.shade,.switch{display:flex;align-items:center;gap:9px;font:13px Arial,sans-serif}
+.shade:before{content:"";width:15px;height:15px;background:#17171a;border-radius:50%}
+.shade a{margin-left:auto;border-bottom:1px solid}
+dl{display:grid;grid-template-columns:1fr 1fr;margin:20px 0;font:14px/2.4 Arial,sans-serif}
+dt,dd{margin:0;border-bottom:1px solid #dfe4e2}
+dd{text-align:right}
+.inquire{background:#25292b}
+main h1{color:#25292b}
+.switch{justify-content:center;margin-top:12px;gap:22px}
+.switch button{font:13px Arial,sans-serif;padding:12px 4px;border-bottom:2px solid transparent;color:#57696a}
+.switch button[aria-pressed=true]{color:#181818;border-color:currentColor}
+@media(max-width:760px){.lead>div:first-child{max-width:440px;margin:auto}.info{padding-top:22px}}
