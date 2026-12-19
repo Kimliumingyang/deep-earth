@@ -388,7 +388,7 @@ picker.onkeydown=e=>{
  const i=Array.from(panel.children).indexOf(document.activeElement)
  panel.children[(i+markets.length+(e.key==='ArrowDown'?1:-1))%markets.length].focus()
 }
-try {select.value=localStorage.getItem('deep-earth.market')||'AU'} catch {}
+try {select.value=localStorage.getItem('deep-earth.market')||(document.documentElement.dataset.home==='global'?'NZ':'AU')} catch {}
 if(select.selectedIndex<0) select.selectedIndex=0
 const homeVersion=document.documentElement.dataset.home
 const rootURL=new URL('./',scriptURL)
