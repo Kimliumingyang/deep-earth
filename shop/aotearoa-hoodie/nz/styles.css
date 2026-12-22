@@ -104,3 +104,28 @@ footer aside{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin:30px
 footer a{color:inherit;text-decoration:none}
 footer aside a:hover{text-decoration:underline}
 @media(max-width:760px){footer aside{font-size:14px}}
+
+/* Product editorial sequence: story, colourways, craft, fit, campaign, shop. */
+.design-story{margin-top:80px}
+.colour-section{padding:56px 0 0}
+.colour-section .feature-heading h2{font-size:clamp(28px,2.7vw,38px)}
+.colour-card .colour-photo{aspect-ratio:4/4.1}
+.craft{padding:84px 0}
+.campaign-editorial{padding:84px 0 0}
+.campaign-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.campaign-grid figure{margin:0;min-width:0}
+.campaign-grid img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center 42%;background:#f3f3f0}
+.campaign-grid figcaption{font-size:15px;margin-top:12px}
+.campaign-note{font-size:12px;line-height:1.5;color:var(--muted);margin:14px 0 0}
+.look{padding:76px 0 84px;border-top:1px solid var(--line);margin-top:56px}
+@media(max-width:760px){
+.design-story{margin-top:48px}
+.colour-section{padding:38px 0 0}
+.colour-card .colour-photo{aspect-ratio:4/5}
+.craft{padding:54px 0}
+.campaign-editorial{padding-top:54px}
+.campaign-grid{gap:10px}
+.campaign-grid img{aspect-ratio:9/16;object-fit:contain}
+.campaign-grid figcaption{font-size:13px;line-height:1.35;margin-top:10px}
+.look{margin-top:38px;padding:44px 0 54px}
+}
