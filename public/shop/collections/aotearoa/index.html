@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aotearoa — DEEP EARTH NZ</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:Arial,Helvetica,sans-serif;color:#111;background:#fff}
+body{margin:0} a{color:inherit;text-decoration:none} button,input{font:inherit;color:inherit} button{cursor:pointer;background:none;border:none;padding:0} button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #576e7b;outline-offset:5px}
+header{height:78px;padding:0 3.3333%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:#fff;position:relative;z-index:10}
+.brand{display:inline-flex;align-items:center;width:max-content}.brand img{width:clamp(132px,12.3611vw,178px);height:auto;display:block}
+nav{display:flex;align-items:center;gap:clamp(18px,3.4722vw,50px);font-size:15px;transform:translateX(-24px);height:100%}nav>a,nav>button{white-space:nowrap}nav a:hover,nav button:hover{text-decoration:underline;text-underline-offset:5px}
+.tools{display:flex;align-items:center;justify-content:flex-end;gap:clamp(12px,1.7361vw,25px)}
+.icon{width:25px;height:25px;display:block;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.market{display:flex;gap:8px;align-items:center;font-size:14px}.market .icon{width:19px;height:19px}.market .chevron{width:12px;height:12px}
+.hero{height:45.138889vw;position:relative;background:#6b7e88;isolation:isolate;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 83.2%}
+.hero::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.2);z-index:-1}
+.hero-content{position:absolute;top:25%;left:8%;color:#fff}
+h1{font-size:8.055556vw;line-height:1.2;letter-spacing:-.035em;font-weight:700;margin:0 0 2.08vw}
+.shop{display:inline-flex;align-items:center;justify-content:center;min-width:18.3vw;height:4.65vw;background:white;color:#050505;border-radius:1.25vw;font-size:2.22vw;font-weight:700;transition:background .15s ease}
+.shop:hover{background:#e8e8e8}
+.dropdown{position:absolute;top:100%;background:#fff;border:1px solid #e6e6e6;box-shadow:0 12px 30px #0001;padding:22px;z-index:20;min-width:230px}
+.dropdown[hidden],dialog:not([open]),[hidden]{display:none!important}
+#collections{left:41%}#market-list{right:3.3333%}
+.dropdown a,.dropdown p{display:block;margin:0;padding:10px 0;font-size:14px}.dropdown p{color:#777}
+.dropdown h2{font-size:14px;font-weight:600;margin:0 0 8px}
+dialog{border:0;margin:0 0 0 auto;height:100%;max-height:100%;max-width:min(100%,430px);width:100%;padding:30px;background:white}
+dialog::backdrop{background:#0005}
+.dialog-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.dialog-heading h2{font-size:24px;margin:0}.close{font-size:28px;line-height:1}
+.search-input{width:100%;padding:12px 0;border:0;border-bottom:1px solid #aaa;border-radius:0}.result{display:block;padding:15px 0;border-bottom:1px solid #e5e5e5;font-size:15px}
+.bag-button{display:inline-flex;align-items:center;position:relative}.drawer-cta{display:block;text-align:center;background:#111;color:#fff;padding:15px;margin-top:28px}
+.mobile-menu{display:none}
+@media(min-width:741px) and (max-width:1000px){header{padding:0 2.5%;grid-template-columns:1fr auto 1fr}nav{gap:clamp(16px,2.5vw,25px);font-size:14px;transform:none}.tools{gap:14px}.market{gap:5px}.brand img{width:clamp(132px,15vw,155px)}}
+@media(max-width:740px){header{grid-template-columns:1fr auto;padding:0 24px;height:68px}nav{display:none;transform:none}.mobile-menu{display:block}.tools{gap:18px}.brand img{width:155px}#mobile-nav{left:0;right:0}.hero{min-height:360px}#collections{left:auto;right:24px}}
+@media(max-width:600px){header{height:64px;padding:0 17px}.brand img{width:133px}.tools{gap:13px}.market{gap:3px}.market .icon{display:none}.market .chevron{display:block}.icon{width:22px;height:22px}.hero{height:calc(100svh - 64px);max-height:760px;min-height:520px}.hero-bg{object-position:68% 50%}.hero::after{background:linear-gradient(0deg,#0009,#0001 70%)}.hero-content{top:auto;bottom:9%;left:6%;right:4%}h1{font-size:clamp(42px,10vw,65px);line-height:1.14;letter-spacing:-.035em;margin:0 0 24px}.shop{min-width:155px;height:48px;border-radius:10px;font-size:18px}}
+
+/* Homepage products only */
+.home-products{padding:clamp(44px,5vw,72px) 3.55% clamp(48px,5.7vw,82px);background:#fff}
+.home-products__heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:clamp(22px,2.5vw,36px)}
+.home-products__title{font-size:clamp(36px,4.1667vw,60px);font-weight:600;letter-spacing:-.045em;line-height:1.08;margin:0 0 17px;color:#080808}
+.home-products__subtitle{font-size:clamp(13px,1.38vw,20px);line-height:1.3;color:#555;margin:0;font-weight:400}
+.home-products__more{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:46px;border:1px solid #d9d9d9;border-radius:999px;padding:0 22px;font-size:16px;transition:background .16s,border .16s}
+.home-products__more:hover{background:#f3f3f3;border-color:#bbb}
+.home-products__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.1vw,30px)}
+.home-product{min-width:0;display:block;text-decoration:none}
+.home-product__image{margin:0 0 17px;position:relative;overflow:hidden;aspect-ratio:4/3;background:#fff}
+.home-product__image img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:opacity .25s ease}
+.home-product__image .home-product__alternate{opacity:0;pointer-events:none}
+.home-product--oasis .home-product__image img{object-position:center 8%}
+.home-product--summ .home-product__image img{object-fit:contain;padding:0 7%}
+.home-product__name{font-size:clamp(16px,1.39vw,20px);line-height:1.35;letter-spacing:-.025em;font-weight:500;margin:0 0 6px}
+.home-product__price{color:#555;font-size:clamp(14px,1.25vw,18px);margin:0;line-height:1.4}
+@media(hover:hover) and (pointer:fine){.home-product:hover .home-product__alternate,.home-product:focus-visible .home-product__alternate{opacity:1}.home-product:hover .home-product__primary,.home-product:focus-visible .home-product__primary{opacity:0}}
+@media(max-width:740px){.home-products{padding:40px 4% 48px}.home-products__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}.home-products__title{margin-bottom:9px}.home-products__more{min-height:40px;padding:0 15px;font-size:14px}.home-product__image{margin-bottom:12px}.home-products__heading{gap:12px}}
+@media(prefers-reduced-motion:reduce){.home-product__image img,.home-products__more{transition:none}}
+
+
+/* Our philosophy: editorial feature, after collections */
+.home-philosophy{background:#363a2d;color:#f6f6f2;padding:clamp(52px,5.5vw,79px) 3.55% clamp(56px,6vw,86px)}
+.home-philosophy__title{font-size:clamp(38px,4.16vw,60px);font-weight:600;letter-spacing:-.047em;line-height:1.06;margin:0 0 clamp(30px,3.4vw,49px)}
+.home-philosophy__spread{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(20px,2.4vw,35px);align-items:stretch}
+.home-philosophy__feature{margin:0;position:relative;min-height:100%;overflow:hidden;background:#41443a}
+.home-philosophy__feature img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:43% center}
+.home-philosophy__details{min-width:0;display:flex;flex-direction:column}
+.home-philosophy__detail-photo{margin:0 0 clamp(16px,1.65vw,24px);aspect-ratio:1.95;overflow:hidden;background:#41443a}
+.home-philosophy__detail-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.home-philosophy__principles{flex:1;display:flex;flex-direction:column}
+.home-philosophy__item{padding:clamp(14px,1.3vw,19px) 0;border-bottom:1px solid #b3b6a46b}
+.home-philosophy__item:first-child{padding-top:0}
+.home-philosophy__item:last-child{border:0;padding-bottom:0}
+.home-philosophy__name{font-size:clamp(21px,1.88vw,27px);font-weight:600;letter-spacing:-.035em;line-height:1.18;margin:0 0 6px}
+.home-philosophy__copy{font-size:clamp(15px,1.18vw,17px);line-height:1.48;color:#e0e1d8;margin:0;max-width:55ch}
+@media(max-width:740px){.home-philosophy{padding:44px 4% 50px}.home-philosophy__spread{grid-template-columns:1fr;gap:22px}.home-philosophy__feature{min-height:0;aspect-ratio:4/3}.home-philosophy__detail-photo{aspect-ratio:2}.home-philosophy__item{padding:17px 0}}
+
+/* Collections only */
+.home-collections{padding:clamp(48px,5.5vw,79px) 3.55% clamp(52px,6vw,86px);background:#fff}
+.home-collections__title{font-size:clamp(36px,4.1667vw,60px);font-weight:600;letter-spacing:-.045em;line-height:1.08;margin:0 0 clamp(26px,3vw,43px);color:#080808}
+.home-collections__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.67vw,24px)}
+.home-collection{display:block;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.58;color:#fff;background:#e7e7e5}
+.home-collection img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.65,.3,1)}
+.home-collection::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.76) 0%,rgba(0,0,0,.38) 18%,transparent 48%);pointer-events:none}
+.home-collection__caption{position:absolute;z-index:1;bottom:clamp(22px,2.65vw,38px);left:clamp(22px,2.65vw,38px);right:clamp(18px,2.2vw,32px)}
+.home-collection__name{font-size:clamp(25px,2.7vw,39px);letter-spacing:-.04em;line-height:1.12;font-weight:600;margin:0 0 8px}
+.home-collection__description{font-size:clamp(14px,1.12vw,16px);line-height:1.4;margin:0;color:#f3f3f3}
+@media(hover:hover) and (pointer:fine){.home-collection:hover img,.home-collection:focus-visible img{transform:scale(1.035)}}
+@media(max-width:740px){.home-collections{padding:40px 4% 48px}.home-collections__grid{grid-template-columns:1fr;gap:16px}.home-collection{aspect-ratio:1.35}.home-collection__caption{bottom:22px;left:22px}}
+@media(prefers-reduced-motion:reduce){.home-collection img{transition:none}}
+
+/* Journal: editorial feature and two supporting stories */
+.home-journal{padding:clamp(48px,5.5vw,79px) 3.55% clamp(52px,6vw,86px);background:#fff}
+.home-journal__header{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:clamp(26px,3vw,43px)}
+.home-journal__title{font-size:clamp(36px,4.1667vw,60px);font-weight:600;letter-spacing:-.045em;line-height:1.08;margin:0;color:#080808}
+.home-journal__more{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:46px;border:1px solid #d9d9d9;border-radius:999px;padding:0 22px;font-size:16px;transition:background .16s,border .16s}
+.home-journal__more:hover{background:#f3f3f3;border-color:#bbb}
+.home-journal__grid{display:grid;grid-template-columns:1.23fr 1fr;gap:clamp(24px,3vw,43px);align-items:stretch}
+.home-journal__card{min-width:0;display:flex;flex-direction:column;gap:0;color:#111}
+.home-journal__image{margin:0 0 18px;position:relative;overflow:hidden;background:#ebebe8;aspect-ratio:16/10}
+.home-journal__image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s cubic-bezier(.2,.65,.3,1)}
+.home-journal__featured .home-journal__image{flex:1;min-height:260px;aspect-ratio:unset}
+.home-journal__featured .home-journal__image img{position:absolute;inset:0;object-position:center 48%}
+.home-journal__side{display:flex;flex-direction:column;gap:clamp(20px,2.22vw,32px)}
+.home-journal__side .home-journal__card:first-child{padding-bottom:clamp(20px,2.22vw,32px);border-bottom:1px solid #dededb}
+.home-journal__side .home-journal__card:first-child img{object-position:50% 8%}
+.home-journal__side .home-journal__card:last-child img{object-position:50% 0%}
+.home-journal__meta{margin:0 0 10px;font-size:12px;font-weight:500;letter-spacing:.095em;text-transform:uppercase;color:#5a5a56;line-height:1.5}
+.home-journal__name{font-size:clamp(19px,1.85vw,27px);font-weight:600;line-height:1.22;letter-spacing:-.035em;margin:0}
+.home-journal__featured .home-journal__name{font-size:clamp(25px,2.7vw,39px)}
+@media(hover:hover) and (pointer:fine){.home-journal__card:hover img,.home-journal__card:focus-visible img{transform:scale(1.035)}.home-journal__card:hover .home-journal__name{text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:1px}}
+@media(max-width:740px){.home-journal{padding:40px 4% 48px}.home-journal__grid{grid-template-columns:1fr;gap:32px}.home-journal__featured .home-journal__image{aspect-ratio:4/5;flex:auto;min-height:0}.home-journal__image{margin-bottom:14px}.home-journal__more{min-height:40px;padding:0 15px;font-size:14px}.home-journal__side{gap:25px}}
+@media(prefers-reduced-motion:reduce){.home-journal__image img,.home-journal__more{transition:none}}
+
+/* Site footer */
+.de-footer{background:#161914;color:#fff;padding:clamp(48px,5.2vw,74px) 3.55% 0}
+.de-footer__main{display:grid;grid-template-columns:minmax(220px,1.35fr) minmax(120px,.72fr) minmax(150px,.9fr) minmax(220px,1fr);gap:clamp(20px,3vw,44px);align-items:start;padding-bottom:clamp(38px,5vw,72px)}
+.de-footer__brand{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.de-footer__logo{display:block;width:min(100%,280px)}
+.de-footer__logo img{display:block;width:100%;height:auto;filter:brightness(0) invert(1)}
+.de-footer__slogan{font-size:clamp(17px,1.6vw,23px);line-height:1.2;font-weight:600;letter-spacing:-.02em;margin:0;color:#f6f6f2}
+.de-footer__group{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.de-footer__heading{font-size:15px;line-height:1.25;font-weight:600;color:#fff;margin:0 0 7px}
+.de-footer__link{font-size:15px;line-height:1.45;color:#cccec5;text-decoration:none;overflow-wrap:anywhere}
+.de-footer__link:hover,.de-footer__link:focus-visible{text-decoration:underline;text-underline-offset:4px;color:white}
+.de-footer__bottom{border-top:1px solid #ffffff2b;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:23px 0;color:#aeb2a7;font-size:13px;line-height:1.5}
+.de-footer__market{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.de-footer__market svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
+@media(max-width:940px){.de-footer__main{grid-template-columns:1fr 1fr;gap:35px 30px}.de-footer__brand{grid-column:1 / -1}.de-footer__logo{width:240px}}
+@media(max-width:550px){.de-footer{padding:40px 4% 0}.de-footer__main{gap:32px 20px;padding-bottom:36px}.de-footer__logo{width:220px}.de-footer__group:last-child{grid-column:1 / -1}.de-footer__bottom{align-items:flex-start;font-size:12px;flex-wrap:wrap}}
+
+.shop-page{padding:clamp(40px,5vw,78px) 3.55% clamp(55px,6vw,90px)}
+.breadcrumb{display:flex;flex-wrap:wrap;gap:8px;color:#656565;font-size:14px;margin:0 0 27px;align-items:center}.breadcrumb a:hover{text-decoration:underline}
+.shop-title{font-size:clamp(42px,5vw,72px);line-height:1.05;letter-spacing:-.055em;margin:0 0 36px;font-weight:600}
+.catalog-controls{border-block:1px solid #dededc;padding:14px 0;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.category-tabs{display:flex;gap:8px;flex-wrap:wrap}.category-tabs button{padding:10px 15px;font-size:14px;border:1px solid transparent;border-radius:999px}.category-tabs button:hover{background:#f4f4f3}.category-tabs button[aria-pressed=true]{background:#111;color:#fff}
+.catalog-options{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.catalog-options select{max-width:180px;padding:10px 30px 10px 11px;border:1px solid #dededc;background:#fff;border-radius:3px;font:inherit;font-size:14px;color:#222}
+.catalog-count{margin:0 0 20px;color:#656565;font-size:14px}.catalog-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:38px 20px}
+.catalog-card{display:block;min-width:0}.catalog-image{margin:0 0 15px;position:relative;overflow:hidden;aspect-ratio:4/3;background:#f7f7f6}.catalog-image img{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0;mix-blend-mode:multiply;transition:opacity .2s}.catalog-image .alternate{opacity:0}.catalog-card--summ img{padding:7%}.catalog-card h2{font-size:clamp(16px,1.35vw,19px);letter-spacing:-.025em;line-height:1.3;font-weight:500;margin:0 0 7px}.catalog-card p{font-size:15px;color:#555;margin:0}.catalog-card .category{font-size:13px;color:#777;margin-top:10px}
+@media(hover:hover){.catalog-card:hover .alternate,.catalog-card:focus-visible .alternate{opacity:1}.catalog-card:hover .primary,.catalog-card:focus-visible .primary{opacity:0}}
+.collection-hero{position:relative;isolation:isolate;min-height:clamp(260px,34vw,530px);overflow:hidden;display:flex;align-items:flex-end;color:#fff;padding:clamp(25px,4vw,62px);margin:0 0 36px;background:#555}.collection-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.collection-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#000a,transparent 80%)}.collection-hero .shop-title{margin:0 0 10px}.collection-hero p{font-size:clamp(16px,1.5vw,22px);margin:0;max-width:42ch}
+.collection-links{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}.collection-links a{padding:10px 16px;border:1px solid #dededc;border-radius:999px;font-size:14px}.collection-links a[aria-current=page]{background:#111;color:white;border-color:#111}
+.detail-layout{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}.detail-gallery{display:grid;grid-template-columns:80px minmax(0,1fr);gap:15px}.detail-thumbs{display:flex;flex-direction:column;gap:10px}.detail-thumb{border:1px solid transparent;background:#f7f7f6;overflow:hidden;aspect-ratio:4/5;padding:3px}.detail-thumb[aria-pressed=true]{border-color:#111}.detail-thumb img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}.detail-stage{background:#f7f7f6;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;overflow:hidden}.detail-stage img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}.detail-info{padding-top:18px}.detail-collection{display:inline-block;font-size:14px;color:#666;margin:0 0 16px;text-decoration:underline;text-underline-offset:4px}.detail-title{font-size:clamp(34px,3.8vw,56px);letter-spacing:-.045em;line-height:1.1;margin:0 0 18px;font-weight:600}.detail-price{font-size:23px;margin:0 0 28px}.detail-copy{font-size:17px;line-height:1.65;color:#444;margin:0 0 28px;max-width:52ch}.detail-cta{display:flex;align-items:center;justify-content:center;background:#111;color:#fff;min-height:53px;padding:14px 24px;font-size:16px;border:1px solid #111}.detail-cta:hover{background:#333}.detail-note{font-size:14px;color:#666;margin:13px 0 28px;line-height:1.5}.detail-info details{border-top:1px solid #ddd;padding:17px 0;font-size:15px}.detail-info details:last-child{border-bottom:1px solid #ddd}.detail-info summary{cursor:pointer;font-weight:600}.detail-info details p{color:#555;line-height:1.55;margin:14px 0 0}.detail-info details a{text-decoration:underline}.related{margin-top:clamp(48px,6vw,85px)}.related-heading{font-size:clamp(28px,3vw,43px);font-weight:600;letter-spacing:-.04em;margin:0 0 26px}.related .catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1000px){.catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.detail-gallery{grid-template-columns:60px minmax(0,1fr)}}
+@media(max-width:740px){.shop-page{padding:30px 4% 52px}.shop-title{margin-bottom:24px}.catalog-grid,.related .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.catalog-controls{align-items:flex-start}.category-tabs{gap:4px}.category-tabs button{padding:9px 12px}.catalog-options{width:100%;justify-content:space-between}.catalog-options select{max-width:48%}.detail-layout{grid-template-columns:1fr;gap:24px}.detail-gallery{display:flex;flex-direction:column-reverse;gap:10px}.detail-thumbs{flex-direction:row;overflow-x:auto}.detail-thumb{width:60px;flex:0 0 60px}.detail-stage{aspect-ratio:4/3}.detail-info{padding-top:0}.breadcrumb{margin-bottom:20px}.catalog-image{margin-bottom:11px}}
+</style>
+<link rel="stylesheet" href="/assets/commerce.css"></head>
+<body>
+<header>
+<a class="brand" href="/" aria-label="Deep Earth home"><img src="/assets/wordmark.webp" alt="DEEP EARTH"></a>
+<nav aria-label="Main navigation">
+<a href="/shop/">Product</a>
+<button type="button" data-dropdown="collections" aria-expanded="false">Collections</button>
+<a href="/journal/">Journal</a>
+<a href="https://kimliumingyang.github.io/deep-earth/about/index.html">About us</a>
+</nav>
+<div class="tools">
+<button type="button" class="market" data-dropdown="market-list" aria-expanded="false" aria-label="Select market, New Zealand, NZD"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>NZD<svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
+<button aria-label="Search" data-dialog="search-panel"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></svg></button>
+<button class="bag-button" aria-label="Shopping bag" data-dialog="bag-panel"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l1 14H3L4 8Z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg></button>
+<button class="mobile-menu" aria-label="Menu" data-dropdown="mobile-nav" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div>
+<div class="dropdown" id="collections" hidden>
+<a href="/shop/collections/">All collections</a>
+<a href="/shop/collections/aotearoa/">Aotearoa</a>
+<a href="/shop/collections/wave-apres/">Wave-après</a>
+<a href="/shop/collections/mountain-side/">MountainSide</a>
+<a href="/shop/collections/accessories/">Accessories</a>
+</div>
+<div class="dropdown" id="market-list" hidden>
+<h2>Country / region</h2><p style="color:#111">New Zealand · NZD ✓</p>
+<p>Other markets are outside this design preview.</p>
+<a href="https://kimliumingyang.github.io/deep-earth/">Visit the global website ↗</a>
+</div>
+<div class="dropdown" id="mobile-nav" hidden>
+<a href="/shop/">Product</a>
+<button data-dropdown="collections" aria-expanded="false">Collections</button>
+<a href="/journal/">Journal</a>
+<a href="https://kimliumingyang.github.io/deep-earth/about/index.html">About us</a>
+</div>
+</header>
+<main class="shop-page"><div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/shop/collections/">Collections</a><span>/</span>Aotearoa</div><div class="collection-hero"><img src="/shop/aotearoa-hoodie/assets/navy-editorial.webp" alt=""><div><h1 class="shop-title">Aotearoa</h1><p>Everyday wear inspired by Aotearoa.</p></div></div><div class="collection-links"><a href="/shop/collections/">All collections</a><a href="/shop/collections/aotearoa/" aria-current="page">Aotearoa</a><a href="/shop/collections/wave-apres/" >Wave-après</a><a href="/shop/collections/mountain-side/" >MountainSide</a><a href="/shop/collections/accessories/" >Accessories</a></div><div class="catalog-controls"><div class="category-tabs" role="group" aria-label="Product category"><button type="button" data-filter="All" aria-pressed="true">All</button><button type="button" data-filter="T-Shirts" aria-pressed="false">T-Shirts</button><button type="button" data-filter="Hoodies" aria-pressed="false">Hoodies</button></div><div class="catalog-options"><select id="sort" aria-label="Sort products"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name: A–Z</option></select></div></div><p class="catalog-count" aria-live="polite">2 products</p><div class="catalog-grid" id="catalog-grid"><a class="catalog-card catalog-card--oasis" href="/shop/oasis-tshirt/" data-category="T-Shirts" data-collection="aotearoa" data-price="39" data-name="Oasis | T-Shirt"><figure class="catalog-image"><img class="primary" src="/shop/oasis-tshirt/assets/white-front.png" alt="Oasis | T-Shirt" loading="lazy"><img class="alternate" src="/shop/oasis-tshirt/assets/white-back.png" alt="" loading="lazy"></figure><h2>Oasis | T-Shirt</h2><p>NZD $39</p><p class="category">T-Shirts</p></a><a class="catalog-card catalog-card--aotearoa" href="/shop/aotearoa-hoodie/" data-category="Hoodies" data-collection="aotearoa" data-price="105" data-name="Aotearoa | Hoodie"><figure class="catalog-image"><img class="primary" src="/shop/aotearoa-hoodie/assets/navy-product.webp" alt="Aotearoa | Hoodie" loading="lazy"><img class="alternate" src="/shop/aotearoa-hoodie/assets/navy-editorial.webp" alt="" loading="lazy"></figure><h2>Aotearoa | Hoodie</h2><p>NZD $105</p><p class="category">Hoodies</p></a></div><p id="empty-catalog" hidden>No products match these filters. <button type="button" id="reset-filter" style="text-decoration:underline">Clear filters</button></p></main>
+
+<footer class="de-footer" aria-label="Footer">
+  <div class="de-footer__main">
+    <div class="de-footer__brand">
+      <a class="de-footer__logo" href="/" aria-label="Deep Earth home"><img src="/assets/wordmark.webp" alt="DEEP EARTH"></a>
+      <p class="de-footer__slogan">BORN TO BE WILD.</p>
+    </div>
+    <div class="de-footer__group" aria-label="Explore">
+      <h2 class="de-footer__heading">Explore</h2>
+      <a class="de-footer__link" href="/shop/">Product</a>
+      <a class="de-footer__link" href="/shop/collections/">Collections</a>
+      <a class="de-footer__link" href="/journal/">Journal</a>
+      <a class="de-footer__link" href="https://kimliumingyang.github.io/deep-earth/about/index.html">About us</a>
+    </div>
+    <div class="de-footer__group" aria-label="Customer care">
+      <h2 class="de-footer__heading">Customer care</h2>
+      <a class="de-footer__link" href="https://kimliumingyang.github.io/deep-earth/support/index.html">Support</a>
+      <a class="de-footer__link" href="/terms-and-conditions/">Terms &amp; conditions</a>
+      <a class="de-footer__link" href="/privacy-policy/">Privacy policy</a>
+    </div>
+    <div class="de-footer__group" aria-label="Get in touch">
+      <h2 class="de-footer__heading">Get in touch</h2>
+      <a class="de-footer__link" href="mailto:deepearthnz@gmail.com">deepearthnz@gmail.com</a>
+      <a class="de-footer__link" href="tel:+642904338790">+64 29 0433 8790</a>
+      <a class="de-footer__link" href="https://www.instagram.com/deepearth.studio/">Instagram</a>
+    </div>
+  </div>
+  <div class="de-footer__bottom">
+    <span>© 2026 DEEP EARTH</span>
+    <span class="de-footer__market"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg> New Zealand · NZD</span>
+  </div>
+</footer>
+
+<dialog id="search-panel"><div class="dialog-heading"><h2>Search</h2><button class="close" aria-label="Close">×</button></div><input id="search" class="search-input" type="search" placeholder="Search by product" aria-label="Search products"><div id="results"></div></dialog>
+<dialog id="bag-panel"><div class="dialog-heading"><h2>Shopping bag</h2><button class="close" aria-label="Close">×</button></div><p>Your bag is empty.</p><p style="font-size:14px;color:#777">Checkout is not connected in this design preview.</p><a class="drawer-cta" href="/shop/">Continue shopping</a></dialog>
+<script>
+const base='https://kimliumingyang.github.io/deep-earth/shop/';
+const products=[['Oasis | T-Shirt','oasis-tshirt'],['Demure | Triple-Protection Softshell','pureglow-lotion'],['ASP | Twill Pleats Outdoor Unit','asp-twill-pleats-outdoor-unit'],['Soldier | Triple-Protection Parachute Pants','3-protection-parachute-pants'],['Shelter | Cashmere Hoodie','cosmoseat'],['Summ | Cap','summ-cap'],['Onyx | Softshell Guide Pants','onyx-softshell-guide-pants'],['Aotearoa | Hoodie','aotearoa-hoodie']];
+function closeMenus(){document.querySelectorAll('.dropdown').forEach(el=>el.hidden=true);document.querySelectorAll('[data-dropdown]').forEach(el=>el.setAttribute('aria-expanded','false'))}
+document.querySelectorAll('[data-dropdown]').forEach(btn=>btn.addEventListener('click',e=>{e.stopPropagation();const el=document.getElementById(btn.dataset.dropdown),open=el.hidden;closeMenus();if(open){el.hidden=false;btn.setAttribute('aria-expanded','true')}}));
+document.addEventListener('click',e=>{if(!e.target.closest('.dropdown'))closeMenus()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus()});
+document.querySelectorAll('[data-dialog]').forEach(btn=>btn.addEventListener('click',()=>{closeMenus();document.getElementById(btn.dataset.dialog).showModal();if(btn.dataset.dialog==='search-panel')document.getElementById('search').focus()}));
+document.querySelectorAll('dialog').forEach(d=>{d.querySelector('.close').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}})});
+const input=document.getElementById('search'),results=document.getElementById('results');function filter(){const q=input.value.trim().toLowerCase(),matches=products.filter(p=>p[0].toLowerCase().includes(q));results.replaceChildren();if(!matches.length){const p=document.createElement('p');p.textContent='No matching products.';results.append(p)}else matches.forEach(([name,slug])=>{const a=document.createElement('a');a.href='/shop/'+slug+'/';a.textContent=name;a.className='result';results.append(a)})}input.addEventListener('input',filter);filter();
+</script>
+<script>(()=>{let current='All';const grid=document.querySelector('#catalog-grid'),cards=[...grid.children],tabs=[...document.querySelectorAll('[data-filter]')],collection=document.querySelector('#collection-filter'),sort=document.querySelector('#sort');function apply(){const chosen=collection?.value||'all';let count=0;const ordered=[...cards];if(sort.value==='low')ordered.sort((a,b)=>+a.dataset.price-+b.dataset.price);if(sort.value==='high')ordered.sort((a,b)=>+b.dataset.price-+a.dataset.price);if(sort.value==='name')ordered.sort((a,b)=>a.dataset.name.localeCompare(b.dataset.name));for(const c of ordered){c.hidden=!(current==='All'||c.dataset.category===current)||!(chosen==='all'||c.dataset.collection===chosen);if(!c.hidden)count++;grid.append(c)}document.querySelector('.catalog-count').textContent=count+' '+(count===1?'product':'products');document.querySelector('#empty-catalog').hidden=!!count;tabs.forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.filter===current)))}tabs.forEach(t=>t.addEventListener('click',()=>{current=t.dataset.filter;apply()}));collection?.addEventListener('change',apply);sort.addEventListener('change',apply);document.querySelector('#reset-filter').onclick=()=>{current='All';if(collection)collection.value='all';apply()};apply()})();</script><script src="/assets/commerce.js"></script></body></html>

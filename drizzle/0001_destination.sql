@@ -1,0 +1,1 @@
+ALTER TABLE paypal_orders ADD COLUMN destination TEXT NOT NULL DEFAULT 'NZ';

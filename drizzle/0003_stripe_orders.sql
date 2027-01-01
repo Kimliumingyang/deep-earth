@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS stripe_orders (
+ id TEXT PRIMARY KEY, owner TEXT NOT NULL, total INTEGER NOT NULL,
+ cart TEXT NOT NULL, destination TEXT NOT NULL, payment_mode TEXT NOT NULL,
+ state TEXT NOT NULL DEFAULT 'CREATED', shipping TEXT, customer_email TEXT,
+ created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
