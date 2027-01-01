@@ -194,7 +194,24 @@ dialog::backdrop{background:#0005}
 <a href="https://kimliumingyang.github.io/deep-earth/about/index.html">About us</a>
 </div>
 </header>
-<main class="de-commerce-page" data-commerce-page="bag"><div class="breadcrumb"><a href="/">Home</a><span>/</span>Shopping bag</div><h1>Shopping bag <span data-cart-total-count></span></h1><div class="de-commerce-layout"><section aria-label="Your items" data-cart-lines></section><div class="de-bag-review"><section data-cart-look class="de-lookbook" aria-label="Styling inspiration" hidden></section><p class="de-complete-status" data-complete-status role="status" tabindex="-1" hidden></p><section data-cart-complete class="de-complete-look" aria-label="Complete the look" hidden></section><aside class="de-order-summary"><h2>Order summary</h2><div data-cart-summary></div><a class="de-commerce-cta" data-checkout-link href="/checkout/">Continue to payment</a><a class="de-continue" href="/shop/">Continue shopping</a></aside></div></div></main>
+<main class="de-commerce-page de-unified-bag" data-commerce-page="bag">
+<div class="breadcrumb"><a href="/">Home</a><span>/</span>Shopping bag</div>
+<h1>Shopping bag <span data-cart-total-count></span></h1>
+<div class="de-commerce-layout de-unified-layout">
+  <div class="de-unified-left">
+    <section aria-label="Your items" data-cart-lines></section>
+    <div class="de-bag-review"><section data-cart-look class="de-lookbook" aria-label="Styling inspiration" hidden></section><p class="de-complete-status" data-complete-status role="status" tabindex="-1" hidden></p><section data-cart-complete class="de-complete-look" aria-label="Complete the look" hidden></section></div>
+  </div>
+  <aside class="de-order-summary de-inline-checkout" aria-label="Checkout">
+    <h2>Checkout</h2>
+    <div id="delivery-quote" aria-live="polite"></div>
+    <div class="de-checkout-info"><h3>Delivery</h3><p>Complimentary delivery to all available destinations. No minimum order value.</p>
+<form id="delivery-form" class="de-delivery-form"><label>Destination <select id="delivery-country" name="country" required><option value="NZ">New Zealand</option></select></label><label>Full name<input name="name" autocomplete="name" required maxlength="100"></label><label>Address<input name="line1" autocomplete="address-line1" required maxlength="300"></label><label>Apartment / unit (optional)<input name="line2" autocomplete="address-line2" maxlength="300"></label><div class="de-address-row"><label>City<input name="city" autocomplete="address-level2" required maxlength="120"></label><label>Region / state<input name="region" autocomplete="address-level1" maxlength="120"></label></div><label>Postal code<input name="postcode" autocomplete="postal-code" required maxlength="60"></label><p id="delivery-origin" aria-live="polite"></p></form><hr><h3>Payment</h3><div class="de-payment-methods"><div><strong>PayPal</strong><span>Secure PayPal checkout</span></div></div><div class="de-checkout-notice" role="status" aria-live="polite"><strong id="paypal-heading">Secure checkout</strong><p id="paypal-status">Checking payment availability…</p></div></div>
+    <button class="de-commerce-cta" id="paypal-pay" disabled>Pay with PayPal</button><div id="stripe-section" hidden><button class="de-commerce-cta" id="stripe-pay" disabled style="margin-top:10px">Pay by card</button><p style="font-size:14px;line-height:1.5;margin:10px 0" id="stripe-status" role="status" aria-live="polite"></p></div>
+    <a class="de-continue" href="/shop/">Continue shopping</a>
+  </aside>
+</div>
+</main>
 
 <footer class="de-footer" aria-label="Footer">
   <div class="de-footer__main">
@@ -240,4 +257,4 @@ document.querySelectorAll('[data-dialog]').forEach(btn=>btn.addEventListener('cl
 document.querySelectorAll('dialog').forEach(d=>{d.querySelector('.close').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}})});
 const input=document.getElementById('search'),results=document.getElementById('results');function filter(){const q=input.value.trim().toLowerCase(),matches=products.filter(p=>p[0].toLowerCase().includes(q));results.replaceChildren();if(!matches.length){const p=document.createElement('p');p.textContent='No matching products.';results.append(p)}else matches.forEach(([name,slug])=>{const a=document.createElement('a');a.href='/shop/'+slug+'/';a.textContent=name;a.className='result';results.append(a)})}input.addEventListener('input',filter);filter();
 </script>
-<script src="/assets/commerce.js"></script></body></html>
+<script src="/assets/commerce.js"></script><script src="/assets/paypal-checkout.js"></script><script src="/assets/stripe-checkout.js"></script></body></html>
