@@ -11,7 +11,7 @@ button.addEventListener('click',async()=>{
  busy=true;refresh();status.textContent='Preparing Stripe Checkout…';
  try{const snapshot=cart(),order=await post('create',{cart:snapshot,country:country.value});sessionStorage.setItem(pending,JSON.stringify({id:order.id,cart:snapshot,mode}));location.assign(order.approval)}catch(e){status.textContent=e.message;busy=false;refresh()}
 });
-document.addEventListener('click',e=>{if(e.target.closest('[data-cart-lines] button'))setTimeout(refresh,0)});
+window.addEventListener('deep-earth:cart-change',refresh);
 window.addEventListener('storage',refresh);
 (async()=>{
  const params=new URLSearchParams(location.search),id=params.get('stripe_session');
