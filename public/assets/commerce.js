@@ -11,7 +11,7 @@ const money=c=>'NZD $'+(c/100).toFixed(2);
 const valid=i=>i&&Object.hasOwn(catalog,i.product)&&Object.hasOwn(catalog[i.product].variants,i.colour)&&catalog[i.product].sizes.includes(i.size)&&Number.isInteger(i.qty)&&i.qty>0&&i.qty<=99;
 let volatile=[];
 function read(){try{let a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a.filter(valid):[]}catch(e){return volatile.filter(valid)}}
-function write(a){volatile=a;try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}render()}
+function write(a){volatile=a;try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}render();window.dispatchEvent(new Event('deep-earth:cart-change'))}
 function same(a,b){return a.product===b.product&&a.colour===b.colour&&a.size===b.size}
 function add(i){if(!valid(i))return;const a=read(),existing=a.find(x=>same(x,i));if(existing)existing.qty=Math.min(99,existing.qty+1);else a.push(i);write(a)}
 const el=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x};
@@ -123,5 +123,5 @@ function animateAdd(item,button){
  a.onfinish=()=>{fly.remove();pulse()};a.oncancel=()=>{fly.remove();cleanup()};
 }
 document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;if(b.matches('.bag-button')){e.preventDefault();e.stopImmediatePropagation();openBag();return}if(b.id!=='add'||b.disabled)return;const product=location.pathname.split('/').filter(Boolean)[1];if(!Object.hasOwn(catalog,product))return;e.preventDefault();e.stopImmediatePropagation();const p=catalog[product],colour=document.querySelector('.swatch[aria-pressed=true]')?.dataset.colour||'black',size=p.sizes[0]==='One size'?'One size':document.querySelector('[data-size][aria-pressed=true]')?.dataset.size;if(!size){const msg=document.querySelector('#purchase-message');if(msg)msg.textContent='Please select a size first.';document.querySelector('[data-size]')?.focus();return}const item={product,colour,size,qty:1};if(!valid(item))return;add(item);const msg=document.querySelector('#purchase-message');if(msg)msg.textContent='Added to your bag.';animateAdd(item,b)},true);
-window.addEventListener('storage',e=>{if(e.key===KEY)render()});window.addEventListener('pageshow',render);render();
+window.addEventListener('storage',e=>{if(e.key===KEY)render()});window.addEventListener('pageshow',()=>{render();window.dispatchEvent(new Event('deep-earth:cart-change'))});render();
 })();
